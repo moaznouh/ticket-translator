@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Translator</title>
+<meta name="description" content="Turns “it doesn't work” into a real bug report.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317201d'/%3E%3Cpath d='M7 12h17l-5-5M25 20H8l5 5' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Ticket Translator</h1>
+    <p>Turns “it doesn't work” into a real bug report.</p>
+  </div>
+  <button type="button" id="sound" class="quiet" aria-pressed="false">Sound off</button>
+</header>
+
+<main>
+  <section class="panel" id="source" aria-label="Original ticket">
+    <div class="bar">
+      <label for="from">From</label>
+      <select id="from">
+        <option value="client">Client (detected)</option>
+        <option value="manager">Manager</option>
+        <option value="developer">Developer</option>
+        <option value="tester">Tester</option>
+      </select>
+    </div>
+    <label for="text" class="hidden">Ticket text</label>
+    <textarea id="text" dir="auto" rows="2" placeholder="Type a ticket" spellcheck="false"></textarea>
+  </section>
+
+  <button type="button" id="swap" aria-label="Swap languages" title="Swap languages">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8.5h15l-4-4M20 15.5H5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <section class="panel" id="target" aria-label="Translation">
+    <div class="bar">
+      <label for="to">To</label>
+      <select id="to">
+        <option value="client">Client</option>
+        <option value="manager">Manager</option>
+        <option value="developer">Developer</option>
+        <option value="tester" selected>Tester</option>
+      </select>
+      <button type="button" id="copy">Copy</button>
+    </div>
+    <div id="out"></div>
+  </section>
+
+  <nav aria-labelledby="ex-title">
+    <h2 id="ex-title">Try a ticket</h2>
+    <ul id="examples"></ul>
+    <button type="button" id="more" class="quiet" aria-expanded="false" aria-controls="examples">Show more</button>
+  </nav>
+</main>
+
+<p id="live" class="hidden" aria-live="polite"></p>
+<noscript><p>This page needs JavaScript to translate.</p></noscript>
+<script src="tickets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
